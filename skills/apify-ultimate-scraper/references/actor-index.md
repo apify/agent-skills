@@ -204,3 +204,4 @@ Tiers: `apify` = Apify-maintained (always prefer), `community` = community-maint
 | apify/e-commerce-scraping-tool | apify | product data enrichment |
 | vdrmota/contact-info-scraper | community | contact extraction |
 | code_crafter/leads-finder | community | B2B leads |
+| mycelia/b2b-store-domain-enricher | community | verified emails + live DNS MX/SPF, unwrapped ad pixels & Shopify pricing, scored |
