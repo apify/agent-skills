@@ -1,0 +1,28 @@
+name: Check Actor IDs
+
+# Every Actor ID the skills name must exist in Apify Store and not be
+# deprecated. Store Actors change without a commit here, so the check also runs
+# weekly.
+on:
+  pull_request:
+    paths:
+      - "skills/**/*.md"
+      - "scripts/check_actor_ids.mjs"
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Actor IDs against the Apify API
+        run: node scripts/check_actor_ids.mjs
