@@ -52,7 +52,7 @@ apify actors info compass/crawler-google-places --input --user-agent apify-agent
 apify actors info compass/crawler-google-places --json --user-agent apify-agent-skills/apify-ultimate-scraper
 ```
 
-- **Input**: use the field names exactly as the schema prints them. The platform ignores a field the schema does not have, so a misspelled limit means no limit and a run that crawls for hours. Set the field that limits results (its name differs per Actor: `maxItems`, `maxCrawledPlacesPerSearch`, `resultsLimit`, ...) to what the user asked for.
+- **Input**: write it from the `--input` output, with the field names exactly as the schema prints them. A name from memory fails the run (`searchQuery` where the Google Maps Scraper expects `searchStringsArray`). The platform ignores a field the schema does not have, so a misspelled limit means no limit and a run that crawls for hours. Set the field that limits results (its name differs per Actor: `maxItems`, `maxCrawledPlacesPerSearch`, `resultsLimit`, ...) to what the user asked for.
 - **Status**: when `isDeprecated` is `true`, go back to step 1 and pick another Actor.
 - **Price**: in `--json`, the last entry of `pricingInfos[]` is the current one. Read [run-actors/gotchas.md](run-actors/gotchas.md) for how to turn it into an estimate, and for platform pitfalls.
 
