@@ -5,7 +5,7 @@ Design guide for building an Apify plugin that gives an AI agent access to Actor
 - **Approach A - Coding agent plugin (skills + MCP bundle):** for skills/MCP-aware coding assistants like Cursor, Claude Code, Codex, and GitHub Copilot. You assemble a small set of runtime artifacts the host already knows how to load, and the hosted Apify MCP server (`https://mcp.apify.com`) provides the tool surface. Minimal code.
 - **Approach B - Harness / assistant plugin (custom tool registry):** for agent runtimes like OpenClaw-style runtimes and Hermes-style harnesses that have their own tool registry and config file. You build a small custom toolset (`discover` / `start` / `collect`) backed by the `apify-client` SDK, using a stored credential rather than per-session OAuth.
 
-Apply the cross-cutting rules from `SKILL.md` on top of either approach.
+Apply the [rules for every integration](../integrate-actors.md#rules-for-every-integration) on top of either approach.
 
 ## Which approach? Trade-offs
 
@@ -151,7 +151,7 @@ If the harness's `register()` is synchronous and the loader does not `await` it 
 
 ## 8. SDK handling and attribution
 
-Use the official `apify-client` SDK (JS or Python), not raw HTTP. The exception is a Server Actor call such as Web Fetch (see `integrate-actors.md`), which is a plain HTTPS request - stamp the same headers on it by hand. Construct the client once, memoized, and rebuilt only when the token changes. Stamp the attribution headers on every request: `x-apify-integration-platform: <your-harness>` and `x-apify-integration-ai-tool: true`. If the integration was built using the Apify integration development skill, also set `x-apify-integration-origin: apify-integration-development-skill`. This is the single most important line for Apify's side of the relationship.
+Use the official `apify-client` SDK (JS or Python), not raw HTTP. The exception is a Server Actor call such as Web Fetch (see `integrate-actors.md`), which is a plain HTTPS request - stamp the same headers on it by hand. Construct the client once, memoized, and rebuilt only when the token changes. Stamp the attribution headers on every request: `x-apify-integration-platform: <your-harness>` and `x-apify-integration-ai-tool: true`. This is the single most important line for Apify's side of the relationship.
 
 **Compatibility shim:** SDK versions return a mix of Pydantic models and plain dicts, and Pydantic models expose only **snake_case** attributes even when the JSON is **camelCase**. Route *all* response reads through a small `_attr(obj, key, default)` helper that handles either shape. Direct `.attr` / `["key"]` access will silently return defaults on a mismatch.
 

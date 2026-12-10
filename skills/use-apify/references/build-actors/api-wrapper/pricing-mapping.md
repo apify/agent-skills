@@ -1,17 +1,5 @@
 # Mapping the pricing: from a pricing page to Actor events
 
-## Contents
-
-1. How money flows on Apify
-2. Read the partner's pricing
-3. Pick the pricing basis
-4. Design the events
-5. Count usage correctly
-6. Set the price level
-7. Worked examples
-8. `pricing.json` format
-9. Rules Apify applies to events
-
 ## 1. How money flows on Apify
 
 The Actor uses pay-per-event (PPE) pricing: the code tells the platform "charge this caller N of event X", and the platform bills the caller the event's price. For a multi-tenant Server Actor:

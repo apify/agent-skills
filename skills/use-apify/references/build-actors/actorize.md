@@ -36,7 +36,7 @@ Done when the code reads its input from the Actor input and writes every output 
 
 ## 4. Schemas, actor.json, README, test, deploy
 
-Continue with steps 4 to 9 of the [Build Actors workflow](../build-actors.md#workflow): input schema, output schemas, `actor.json`, README, a local `apify run`, then deploy when the user asks. Pass the input inline for a quick test:
+Continue with steps 4 and 5 of the [Build Actors workflow](../build-actors.md#workflow) and the input schema, output schemas and README rules in [input-schema.md](input-schema.md) and [output-schemas.md](output-schemas.md): a local `apify run`, then deploy when the user asks. Pass the input inline for a quick test:
 
 ```bash
 apify run --input '{"startUrl": "https://example.com", "maxItems": 10}' --user-agent apify-agent-skills/apify-actorization

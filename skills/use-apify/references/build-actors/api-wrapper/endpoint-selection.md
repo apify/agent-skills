@@ -1,14 +1,5 @@
 # Mapping the API: what to expose and how
 
-## Contents
-
-1. Find the API description
-2. Classify every endpoint
-3. Check every parameter
-4. Authentication to the upstream API
-5. Route patterns (path mapping, usage counts, async jobs, streaming, validation, files, pagination)
-6. What the Actor adds and removes on the way through
-
 ## 1. Find the API description
 
 A machine-readable description beats prose. Look for one before reading docs pages:

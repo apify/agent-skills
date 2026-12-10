@@ -6,26 +6,34 @@ Get data from a website or platform by running an Actor from Apify Store, or ans
 
 ## 1. Pick the Actor
 
-Read [run-actors/actor-index.md](run-actors/actor-index.md): Actors by platform. For a multi-step pipeline (leads, then emails; profiles, then posts), also read the matching guide:
+Read [run-actors/actor-index.md](run-actors/actor-index.md): Actors by platform. Use one Actor when it can do the job alone: many have add-ons in their input schema (the Google Maps Scraper's `scrapeContacts` adds emails from each place's website), and one run is faster and cheaper than two.
 
-| Task involves | Read |
+When the task needs more than one Actor, start from these chains. Each step's output (URLs, profile links, place IDs) goes into the next Actor's matching input field, named in its schema.
+
+| Task | Chain |
 |---|---|
-| leads, contacts, emails, B2B | [lead-generation](run-actors/workflows/lead-generation.md) |
-| competitors, ads, pricing | [competitive-intel](run-actors/workflows/competitive-intel.md) |
-| influencers, creators | [influencer-vetting](run-actors/workflows/influencer-vetting.md) |
-| brand mentions, sentiment | [brand-monitoring](run-actors/workflows/brand-monitoring.md) |
-| reviews, ratings, reputation | [review-analysis](run-actors/workflows/review-analysis.md) |
-| SEO, SERP, crawls, content | [content-and-seo](run-actors/workflows/content-and-seo.md) |
-| engagement, performance | [social-media-analytics](run-actors/workflows/social-media-analytics.md) |
-| trends, keywords, hashtags | [trend-research](run-actors/workflows/trend-research.md) |
-| jobs, recruiting | [job-market-and-recruitment](run-actors/workflows/job-market-and-recruitment.md) |
-| real estate, hotels | [real-estate-and-hospitality](run-actors/workflows/real-estate-and-hospitality.md) |
-| product prices, e-commerce | [ecommerce-price-monitoring](run-actors/workflows/ecommerce-price-monitoring.md) |
-| contact enrichment | [contact-enrichment](run-actors/workflows/contact-enrichment.md) |
-| knowledge base, RAG | [knowledge-base-and-rag](run-actors/workflows/knowledge-base-and-rag.md) |
-| company research | [company-research](run-actors/workflows/company-research.md) |
-
-The guides name Actors and how results flow from step to step; input field names always come from the Actor's schema (step 2).
+| Local businesses with emails | `compass/crawler-google-places` with `scrapeContacts` on |
+| LinkedIn prospects | `harvestapi/linkedin-profile-search` → `harvestapi/linkedin-profile-scraper` |
+| Warm leads from a LinkedIn post | `harvestapi/linkedin-post-comments` → `harvestapi/linkedin-profile-scraper` |
+| Companies by keyword | `apify/google-search-scraper` → `apify/website-content-crawler` (root domains only) |
+| Company profile | `apify/website-content-crawler` + `harvestapi/linkedin-company` |
+| Contacts from a list of websites | `vdrmota/contact-info-scraper` |
+| Google Maps reviews | `compass/crawler-google-places` (find the place) → `compass/Google-Maps-Reviews-Scraper`; skip the first step when you have the place URL |
+| Hotel or restaurant reviews across sites | `tri_angle/hotel-review-aggregator` or `tri_angle/restaurant-review-aggregator` |
+| Yelp reviews | `tri_angle/get-yelp-urls` → `tri_angle/yelp-review-scraper` |
+| Instagram account performance | `apify/instagram-profile-scraper` → `apify/instagram-post-scraper` |
+| Instagram creator vetting | `apify/instagram-profile-scraper` → `apify/instagram-comment-scraper` |
+| TikTok creator | `clockworks/tiktok-profile-scraper` → `clockworks/tiktok-video-scraper` |
+| YouTube channel audit | `streamers/youtube-channel-scraper` → `streamers/youtube-scraper` → `johnvc/YoutubeTranscripts` |
+| Brand mentions and sentiment | `apidojo/tweet-scraper`, `trudax/reddit-scraper-lite`, `apify/instagram-tagged-scraper` → `tri_angle/social-media-sentiment-analysis-tool` |
+| Job postings | `harvestapi/linkedin-job-search` → `apimaestro/linkedin-job-detail` |
+| Competitor traffic and backlinks | `radeance/similarweb-scraper` + `radeance/ahrefs-scraper` |
+| Product prices across shops | `apify/e-commerce-scraping-tool` → `tri_angle/e-commerce-product-matching-tool` |
+| A site for RAG | `apify/sitemap-extractor` → `apify/website-content-crawler` |
+| Research from search results | `apify/google-search-scraper` → `apify/rag-web-browser` |
+| Property listings | `tri_angle/redfin-search` → `tri_angle/redfin-detail` |
+| Airbnb market | `tri_angle/new-fast-airbnb-scraper` → `tri_angle/airbnb-reviews-scraper` |
+| Trends and hashtags | `apify/google-trends-scraper` + `apify/social-media-hashtag-research` |
 
 When the index has no match, or the user asks which Store Actor to use, search the Store:
 
@@ -81,7 +89,7 @@ apify datasets get-items DATASET_ID --format json --limit 100 --user-agent apify
 - **A quick answer**: present the items the user asked for in chat.
 - **A file**: save it under the name the user gave, or `YYYY-MM-DD_descriptive-name.csv`.
 
-Report the result count, the run's cost, the file (if any) and the links `https://console.apify.com/actors/runs/RUN_ID` and `https://console.apify.com/storage/datasets/DATASET_ID`. For a pipeline, run the next step from its guide.
+Report the result count, the run's cost, the file (if any) and the links `https://console.apify.com/actors/runs/RUN_ID` and `https://console.apify.com/storage/datasets/DATASET_ID`. For a chain, run the next step.
 
 ## Without a shell
 
