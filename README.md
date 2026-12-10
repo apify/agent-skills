@@ -50,28 +50,28 @@ Drop these skills into Claude Code, Cursor, Windsurf, Codex, or Gemini CLI and y
 ## Quick start
 
 ```bash
-npx skills add https://github.com/apify/agent-skills --skill apify-ultimate-scraper
+npx skills add https://github.com/apify/agent-skills --skill use-apify
 ```
 
 Then ask your agent something like:
 
 > *Scrape the top 50 results for "AI coding tools" from Google Maps and save them to a CSV.*
 
-That's it. The skill handles Actor selection, input shaping, run management, and result formatting.
+That's it. The skill picks the job (run, build or integrate Actors) and handles Actor selection, input shaping, run management, and result formatting.
 
 ---
 
 ## Skills
 
-| Skill | What it does |
-|-------|--------------|
-| **[`apify-ultimate-scraper`](skills/apify-ultimate-scraper/)** | AI-powered universal scraper. 130+ curated Actors covering Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Reddit, Google Maps, Google Search, Google Trends, Amazon, Walmart, eBay, Booking.com, TripAdvisor, Airbnb, Yelp, Telegram, Snapchat, Reddit, GitHub, and more. Falls back to searching the full Apify Store for any platform not covered. |
-| **[`apify-actor-development`](skills/apify-actor-development/)** | Create, debug, and deploy Apify Actors from scratch in JavaScript, TypeScript, or Python. Also generates or updates input and output schemas (`input_schema.json`, `dataset_schema.json`, `output_schema.json`, `key_value_store_schema.json`) from existing Actor source. Bundled references cover `actor.json`, README, logging, and standby mode. |
-| **[`apify-actorization`](skills/apify-actorization/)** | Convert existing code into Apify Actors. Supports the JS/TS SDK, the Python async context manager, and a generic CLI wrapper for any other language. |
-| **[`apify-integration-development`](skills/apify-integration-development/)** | Design and build an official Apify integration for a company's product. Covers workflow-automation apps (Zapier/n8n-style), AI agent harness plugins (OpenClaw/Hermes-style), AI framework packages (LangChain/LlamaIndex-style), and direct application clients via `apify-client` or REST - with per-category capability matrices and definition-of-done checklists. |
-| **[`apify-api-to-server-actor`](skills/apify-api-to-server-actor/)** | Turn an existing HTTP API into a pay-per-call, multi-tenant Server Actor, so the company behind it can sell it on Apify Store. Reads the API's OpenAPI file or docs and its pricing page, maps each call's price to pay-per-event events (fractional credits, per-result and usage-based prices included), and builds the Actor from a bundled template: per-request charging, caller-bound async jobs, a shared upstream key that never leaks, and a free-plan policy the owner can change without code. Ships dependency-free `check`, `smoke`, `pricing` and `openapi` scripts, a Store README and a launch plan for the API owner. |
-| **[`apify-fix-git-connection`](skills/apify-fix-git-connection/)** | Repair an Actor that stopped deploying from its GitHub repository. Diagnoses the two links separately (cloning the repository, and a push starting a build), walks the user through the deploy key and build webhook fixes, and proves the result with one test push. |
-| **[`apify-actor-runtime`](skills/apify-actor-runtime/)** | Test and develop Actors on the local Actor runtime, a local Apify platform in one Docker or Podman container, so `apify push` and `apify call` build and run Actors on your machine. Checks the prerequisites, installs and starts the runtime, then loads the runtime's own version-matched Agent Skill for everything after that. |
+One skill, **[`use-apify`](skills/use-apify/)**: a short router that picks one of three jobs, named after the paths in the [Apify docs](https://docs.apify.com/get-started), and loads only that job's guide.
+
+| Job | What it covers |
+|-----|----------------|
+| **[Run Actors](skills/use-apify/references/run-actors.md)** | Get data from any website or platform with Apify Store Actors: Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Reddit, Google Maps, Google Search, Google Trends, Amazon, Booking.com, TripAdvisor, Airbnb, Yelp, and more. Finds, compares and prices Actors, reads their live input schemas, runs them, and delivers the results. A table of common chains covers multi-step tasks (leads with emails, reviews, creator vetting, ...). |
+| **[Build Actors](skills/use-apify/references/build-actors.md)** | Create, debug, and deploy Actors in JavaScript, TypeScript, or Python, with input and output schemas, `actor.json`, README and logging. Branches for actorizing existing code, Server Actors, wrapping an HTTP API as a pay-per-call Server Actor (with a tested template), repairing a Git deployment, and the local Actor runtime. |
+| **[Integrate Actors](skills/use-apify/references/integrate-actors.md)** | Connect an agent or MCP client to Apify, or build an official integration: workflow-automation apps (Zapier/n8n-style), AI agent plugins, AI framework packages (LangChain/LlamaIndex-style), and direct clients via `apify-client` or REST. |
+
+The seven earlier skills (`apify-ultimate-scraper`, `apify-actor-development`, `apify-actorization`, `apify-integration-development`, `apify-api-to-server-actor`, `apify-fix-git-connection`, `apify-actor-runtime`) and the deprecated `apify-generate-output-schema` are now parts of `use-apify`.
 
 Plus the **[`apify-actor-commands`](commands/)** pack, which adds slash commands like `/create-actor` for guided Actor scaffolding.
 
@@ -102,16 +102,8 @@ More patterns and the full launch story in [Introducing Apify Agent Skills](http
 
 ```bash
 /plugin marketplace add https://github.com/apify/agent-skills
-/plugin install apify-ultimate-scraper@apify-agent-skills
-/plugin install apify-actor-development@apify-agent-skills
-/plugin install apify-actorization@apify-agent-skills
-/plugin install apify-integration-development@apify-agent-skills
-/plugin install apify-fix-git-connection@apify-agent-skills
-/plugin install apify-actor-runtime@apify-agent-skills
-/plugin install apify-api-to-server-actor@apify-agent-skills
+/plugin install use-apify@apify-agent-skills
 ```
-
-`apify-generate-output-schema` is deprecated and will be removed in a future release. Its functionality is now part of `apify-actor-development`.
 
 ### Cursor and Windsurf
 
@@ -139,7 +131,7 @@ Reference the skill files directly:
 1. **Apify account** - sign up at [apify.com](https://apify.com) (free tier available).
 2. **Apify CLI** - install with `npm install -g apify-cli` (or `brew install apify-cli` on macOS), then run `apify login` to authenticate via OAuth in your browser. This is the recommended setup.
 3. **API token (fallback for headless / CI environments)** - if you can't open a browser, create an API token in [Apify Console](https://console.apify.com/settings/integrations?createApiToken=true&for=Apify%20agent%20skills&utm_source=agent-skills&utm_medium=integrations), copy it right after creating it (it is shown only once), and set `APIFY_TOKEN` in your environment or a `.env` file. The CLI picks it up automatically.
-4. **Node.js 20.6+** - required by the Apify CLI and the Ultimate Scraper skill. Actors built with `apify-api-to-server-actor` need Node.js 22+.
+4. **Node.js 20.6+** - required by the Apify CLI and the Run Actors job. API wrappers built with the Build Actors job need Node.js 22+.
 
 ---
 

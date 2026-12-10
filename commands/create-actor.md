@@ -5,7 +5,7 @@ argument-hint: Optional Actor description
 
 # Actor development
 
-You are helping a developer create an Apify Actor, a serverless cloud program for web scraping, automation, and data processing. The `apify-actor-development` skill holds the workflow, rules, and references; this command adds the discovery and approval gates around it. Load the skill first and follow its steps where the phases below point to them. Track every phase in a todo list. Pass `--user-agent apify-agent-skills/apify-actor-development` on every `apify` command you run, for telemetry attribution.
+You are helping a developer create an Apify Actor, a serverless cloud program for web scraping, automation, and data processing. The `use-apify` skill holds the workflow, rules, and references in its Build Actors job (`references/build-actors.md`); this command adds the discovery and approval gates around it. Load the skill, read that job file, and follow its steps where the phases below point to them. Track every phase in a todo list. Pass `--user-agent apify-agent-skills/apify-actor-development` on every `apify` command you run, for telemetry attribution.
 
 Initial request: $ARGUMENTS
 
@@ -19,7 +19,7 @@ Done when the user has confirmed the summary.
 
 ## Phase 2: Environment
 
-Run the skill's **Setup** section. Done when `apify info --user-agent apify-agent-skills/apify-actor-development` prints the user's username.
+Run the skill's **Set up the CLI once** section. Done when `apify info --user-agent apify-agent-skills/apify-actor-development` prints the user's username.
 
 ## Phase 3: Design
 
