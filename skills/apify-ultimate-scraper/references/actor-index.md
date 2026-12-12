@@ -61,6 +61,7 @@ Tiers: `apify` = Apify-maintained (always prefer), `community` = community-maint
 | clockworks/tiktok-trends-scraper | apify | trending content |
 | clockworks/tiktok-explore-scraper | apify | explore categories |
 | clockworks/tiktok-discover-scraper | apify | discover by hashtag |
+| aurelix/tiktok-ads-library-scraper | community | ad library, ad targeting (EU, UK) |
 
 ## YouTube
 
@@ -108,6 +109,7 @@ Tiers: `apify` = Apify-maintained (always prefer), `community` = community-maint
 | apimaestro/linkedin-post-detail | community | post details |
 | apimaestro/linkedin-profile-full-sections-scraper | community | full profile data |
 | dev_fusion/linkedin-profile-scraper | community | mass scraping + email |
+| aurelix/linkedin-ad-library-scraper | community | ad library, ad impressions |
 
 ## Google Maps
 
@@ -128,6 +130,7 @@ Tiers: `apify` = Apify-maintained (always prefer), `community` = community-maint
 | apify/google-search-scraper | apify | SERP, ads, AI overviews |
 | apify/google-trends-scraper | apify | trend data |
 | tri_angle/bing-search-scraper | apify | Bing SERP data |
+| aurelix/google-ads-transparency | community | Google ads by advertiser or domain |
 
 ## Reviews (cross-platform)
 
@@ -167,6 +170,28 @@ Tiers: `apify` = Apify-maintained (always prefer), `community` = community-maint
 | radeance/moz-scraper | community | DA, spam score |
 | radeance/ubersuggest-scraper | community | keyword suggestions |
 | radeance/se-ranking-scraper | community | keyword CPC |
+
+## Amazon
+
+| Actor | Tier | Best for |
+|-------|------|----------|
+| aurelix/amazon-best-sellers | community | Best Sellers, New Releases ranks |
+
+## Sports odds
+
+| Actor | Tier | Best for |
+|-------|------|----------|
+| aurelix/soccer-odds-scraper | community | football results, closing odds |
+| aurelix/tennis-odds-scraper | community | tennis results, opening and closing odds |
+| aurelix/basketball-odds-scraper | community | basketball results, closing odds |
+| aurelix/american-football-odds-scraper | community | NFL, college football lines |
+
+## Public records
+
+| Actor | Tier | Best for |
+|-------|------|----------|
+| aurelix/fmcsa-carrier-api | community | US trucking carriers by DOT or MC |
+| aurelix/uspto-trademark-search | community | US trademarks by mark or owner |
 
 ## Content and web crawling
 
