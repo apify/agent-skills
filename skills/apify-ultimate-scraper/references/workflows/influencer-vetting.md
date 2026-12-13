@@ -59,9 +59,9 @@ TikTok engagement rate must be calculated manually: `(diggCount + commentCount +
 2. **Pull video metrics** -> `streamers/youtube-scraper`
    - Pipe: `results[].channelUrl` -> `startUrls`
    - Key input: `startUrls`, `maxResults`
-3. **Analyze content themes** -> `curious_coder/youtube-transcript-scraper`
-   - Pipe: `results[].url` -> video URLs (pick 5-10 recent videos)
-   - Key input: video URLs
+3. **Analyze content themes** -> `stonebridgeapi/youtube-transcript-api`
+   - Pipe: `results[].url` -> `videos` (pick 5-10 recent videos)
+   - Key input: `videos` (video URLs or IDs; a channel URL with `maxVideosPerSource` also works)
 
 ### Output fields
 Step 1: `channelName`, `numberOfSubscribers`, `channelTotalViews`, `channelUrl`
