@@ -114,7 +114,7 @@ Tiers: `apify` = Apify-maintained (always prefer), `community` = community-maint
 
 | Actor | Tier | Best for |
 |-------|------|----------|
-| flash_scraper/multi-jobboard-scraper | community | LinkedIn + Indeed + Glassdoor + The Muse in one run, deduplicated across boards; only-new-jobs monitoring; company careers pages (Greenhouse, Lever, Ashby, Recruitee, BambooHR, Workable) |
+| flash_scraper/multi-jobboard-scraper | community | LinkedIn + Indeed + Glassdoor in one run, deduplicated across boards; only-new-jobs monitoring; company careers pages (Greenhouse, Lever, Ashby, Recruitee, BambooHR, Workable) |
 | flash_scraper/remote-job-aggregator | community | remote-only jobs from 9 keyless boards (RemoteOK, We Work Remotely, Remotive, Jobicy, Himalayas, HN and more), deduplicated |
 | flash_scraper/linkedin-jobs-scraper | community | LinkedIn jobs from a pasted job-search URL (its filters kept, f_PP cities searched one by one) or from titles + up to 25 places; no login; only-new monitoring |
 
